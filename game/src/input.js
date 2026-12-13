@@ -1,4 +1,4 @@
-// Unified keyboard (Arrows/WASD/Enter/Esc/1-3/Space/M/R) and mouse input handler.
+// Unified keyboard (Arrows/WASD/Enter/Esc/1-5/Space/M/R) and mouse input handler.
 
 import { GRID } from './config.js';
 import { getUnitAt, keyOf } from './pathfind.js';
@@ -156,6 +156,12 @@ export function bindInput(canvas, controller, audio, onRender) {
     } else if (ev.key === '3') {
       ev.preventDefault();
       controller.setMode('item');
+    } else if (ev.key === '4') {
+      ev.preventDefault();
+      controller.triggerSquadBuff('warcry');
+    } else if (ev.key === '5') {
+      ev.preventDefault();
+      controller.triggerSquadBuff('surge');
     }
   });
 }

@@ -37,7 +37,7 @@ function drawTerrainTile(ctx, map, gx, gy, shrineProgress, occupant) {
   const py = PAD + gy * TILE;
   const id = map.tiles[gy][gx];
   const hash = ((gx * 73856093) ^ (gy * 19349663)) >>> 0;
-  const showTopTag = !occupant || occupant.faction !== 'enemy';
+  const showTopTag = !occupant || (occupant.faction === 'player' && !occupant.done);
 
   if (id === 'plains') {
     ctx.fillStyle = (gx + gy) % 2 === 0 ? '#313f2b' : '#2c3927';

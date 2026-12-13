@@ -100,10 +100,10 @@ export function createHud(controller, audio) {
 
     const buffBtns = [];
     if (state.warCryUsesLeft > 0 && canControl) {
-      buffBtns.push(`<button class="act-btn buff" data-buff="warcry">War Cry (+2 ATK)</button>`);
+      buffBtns.push(`<button class="act-btn buff" data-buff="warcry">[4] War Cry (+2 ATK)</button>`);
     }
     if (state.focusSurgeUsesLeft > 0 && canControl) {
-      buffBtns.push(`<button class="act-btn buff" data-buff="surge">Focus Surge (+1 AP)</button>`);
+      buffBtns.push(`<button class="act-btn buff" data-buff="surge">[5] Focus Surge (+1 AP)</button>`);
     }
     if (state.itemCharges > 0 && canControl) {
       buffBtns.push(

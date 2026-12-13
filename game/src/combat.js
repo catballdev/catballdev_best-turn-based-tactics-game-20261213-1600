@@ -93,7 +93,7 @@ export function computeSingleTargetForecast(state, attacker, defender, attackerP
     if (defTerrain.hitBonus > 0) counterHitChance += defTerrain.hitBonus;
     if (atkTerrain.dodgeBonus > 0) counterHitChance -= atkTerrain.dodgeBonus;
     counterHitChance = Math.max(COMBAT_RULES.minHit, Math.min(COMBAT_RULES.maxHit, counterHitChance));
-    const defAtk = defender.atk + (state.warCryRounds > 0 && defender.faction === 'enemy' ? 2 : 0);
+    const defAtk = defender.atk + (state.warCryRounds > 0 && defender.faction === 'player' ? 2 : 0);
     counterDamage = Math.max(COMBAT_RULES.minDamage, defAtk - attacker.def);
   }
 
@@ -269,6 +269,7 @@ export function resolveCombatAction(state, attacker, targetX, targetY, mode, rng
     if (defender.hp === 0) {
       defender.alive = false;
       attacker.kills += 1;
+      if (defender.isBoss) state.bossWarningTiles = [];
     }
 
     events.push({
@@ -316,7 +317,7 @@ export function resolveCombatAction(state, attacker, targetX, targetY, mode, rng
     attacker.skillCd = COMBAT_RULES.skillCooldown;
   }
 
-  const sound = mode === 'skill' ? 'skill' : anyCrit ? 'crit' : anyHit ? 'hit' : 'attack';
+  const sound = mode === 'skill' ? 'skill' : anyCrit ? 'crit' : anyHit ? 'hit' : 'miss';
   return { forecast, events, sound };
 }
 
