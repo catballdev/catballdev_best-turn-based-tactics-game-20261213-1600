@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinder Banner</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app">
+    <header id="top-bar">
+      <div id="stage-badge" class="pill-badge">CINDER BANNER · Stage 1/3</div>
+      <div id="objective-banner" class="objective-banner">Defeat all enemies — Round 1/8</div>
+      <div class="top-controls">
+        <button id="btn-mute" class="top-btn" type="button">Sound: ON [M]</button>
+        <button id="btn-restart" class="top-btn" type="button">Restart [R]</button>
+        <button id="btn-pause" class="top-btn" type="button">Pause [P]</button>
+      </div>
+    </header>
+
+    <section id="turn-order-strip">
+      <div class="strip-label">TURN ORDER</div>
+      <div id="turn-order-bar" class="turn-order-bar"></div>
+    </section>
+
+    <main id="battle-layout">
+      <aside id="left-panel" class="side-panel">
+        <section id="unit-card" class="panel-box"></section>
+        <section id="forecast-panel" class="panel-box"></section>
+      </aside>
+
+      <section id="board-stage">
+        <canvas id="battlefield" width="688" height="560" aria-label="Cinder Banner 10 by 8 tactical grid battlefield"></canvas>
+      </section>
+
+      <aside id="right-panel" class="side-panel">
+        <section id="shrine-bar" class="panel-box shrine-box"></section>
+        <section id="enemy-roster" class="panel-box"></section>
+        <section id="combat-log" class="panel-box log-box"></section>
+      </aside>
+    </main>
+
+    <footer id="footer-bar">
+      <div id="tile-info" class="tile-info">Tile (A1): Plains</div>
+      <div class="controls-hint">Arrows / Click: Move &amp; Target · Enter: Confirm · [1] Attack · [2] Skill · [Space] Wait · [P] Pause</div>
+    </footer>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay hidden"></div>
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
